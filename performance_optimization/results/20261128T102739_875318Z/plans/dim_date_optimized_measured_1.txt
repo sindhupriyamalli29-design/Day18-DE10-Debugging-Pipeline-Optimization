@@ -1,0 +1,24 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0152s │
+╰─────────────────────╯
+╭─ Projection ───────────────────╮
+│ Projections: date_key, year,   │
+│              month, day,       │
+│              quarter, day_name │
+│ 730 rows                   0µs │
+╰────────────────┬───────────────╯
+╭─ Hash Group By ┴───────────────╮
+│ Groups: #0                     │
+│ 730 rows                10.0ms │
+╰────────────────┒┎──────────────╯
+╭─ Projection ───┚┖──────────────╮
+│ Projections: order_date        │
+│ 1,000,000 rows             0µs │
+╰────────────────┒┎──────────────╯
+╭─ Table Scan ───┚┖──────────────╮
+│ Table: memory.main.bench_sales │
+│ Type: Sequential Scan          │
+│ Projections: order_date        │
+│ Row Groups Scanned: 9 / 9      │
+│ 1,000,000 rows             0µs │
+╰────────────────────────────────╯

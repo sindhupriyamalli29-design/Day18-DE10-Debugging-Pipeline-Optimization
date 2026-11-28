@@ -1,0 +1,27 @@
+
+version: 2
+
+sources:
+  - name: retail_raw
+    description: "Raw retail data loaded into DuckDB using dbt seeds."
+    schema: main
+    tables:
+      - name: retail_orders
+        description: "Retail sales transactions."
+
+      - name: customer_master
+        description: "Customer master data used for SCD2 snapshots."
+
+      - name: retail_returns
+        description: "Synthetic return events loaded into DuckDB from seeds/retail_returns.csv. One order can have multiple partial return events."
+        columns:
+          - name: return_id
+            description: "Raw identifier for a return event."
+          - name: order_id
+            description: "Raw identifier for the original sales order. It can repeat across partial returns."
+          - name: return_date
+            description: "Raw return date in YYYY-MM-DD format."
+          - name: return_quantity
+            description: "Raw number of units returned in the event."
+          - name: return_amount
+            description: "Raw monetary amount for the return event."

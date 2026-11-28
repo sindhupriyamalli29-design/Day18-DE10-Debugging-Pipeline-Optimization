@@ -1,0 +1,25 @@
+
+# dbt generated files
+target/
+logs/
+dbt_packages/
+
+# Local DuckDB databases
+*.duckdb
+*.duckdb.wal
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables and credentials
+.env
+.env.*
+profiles.yml
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

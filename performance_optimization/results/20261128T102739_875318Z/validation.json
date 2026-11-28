@@ -1,0 +1,101 @@
+{
+  "duckdb_version": "v2.0.1",
+  "threads": 1,
+  "sales_rows": 1000000,
+  "product_rows": 10000,
+  "distinct_dates": 730,
+  "warmups_per_variant": 1,
+  "measured_runs_per_variant": 7,
+  "benchmark_equivalence": {
+    "category": {
+      "columns": [
+        {
+          "name": "category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "total_net_sales",
+          "type": "DECIMAL(38,2)"
+        }
+      ],
+      "original_only": 0,
+      "optimized_only": 0
+    },
+    "dim_date": {
+      "columns": [
+        {
+          "name": "date_key",
+          "type": "DATE"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "day",
+          "type": "BIGINT"
+        },
+        {
+          "name": "quarter",
+          "type": "BIGINT"
+        },
+        {
+          "name": "day_name",
+          "type": "VARCHAR"
+        }
+      ],
+      "original_only": 0,
+      "optimized_only": 0
+    }
+  },
+  "edge_case_equivalence": {
+    "category": {
+      "columns": [
+        {
+          "name": "category",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "total_net_sales",
+          "type": "DECIMAL(38,2)"
+        }
+      ],
+      "original_only": 0,
+      "optimized_only": 0
+    },
+    "dim_date": {
+      "columns": [
+        {
+          "name": "date_key",
+          "type": "DATE"
+        },
+        {
+          "name": "year",
+          "type": "BIGINT"
+        },
+        {
+          "name": "month",
+          "type": "BIGINT"
+        },
+        {
+          "name": "day",
+          "type": "BIGINT"
+        },
+        {
+          "name": "quarter",
+          "type": "BIGINT"
+        },
+        {
+          "name": "day_name",
+          "type": "VARCHAR"
+        }
+      ],
+      "original_only": 0,
+      "optimized_only": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+﻿order_id,customer_id,customer_name,product_id,product_name,category,store_id,store_name,location,order_date,quantity,sales_amount,discount_amount
+1001,1,Anu,201,Laptop,Electronics,301,City Store,Hyderabad,2026-11-01,1,45000,2000
+1002,2,Ravi,202,Mouse,Accessories,301,City Store,Hyderabad,2026-11-02,2,1200,100
+1003,3,Priya,203,Keyboard,Accessories,302,Metro Store,Visakhapatnam,2026-11-03,1,2500,200
+1004,1,Anu,202,Mouse,Accessories,302,Metro Store,Visakhapatnam,2026-11-04,1,600,0
+1005,2,Ravi,201,Laptop,Electronics,301,City Store,Hyderabad,2026-11-05,1,45000,1500

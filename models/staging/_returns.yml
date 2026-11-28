@@ -1,0 +1,41 @@
+version: 2
+
+seeds:
+  - name: retail_returns
+    config:
+      column_types:
+        return_id: varchar
+        order_id: varchar
+        return_date: varchar
+        return_quantity: varchar
+        return_amount: varchar
+
+models:
+  - name: stg_retail_returns
+    description: >-
+      Cleans and types one row per raw return event from retail_raw.retail_returns.
+      Missing or unparseable values remain visible as nulls for the required-field
+      tests. The existing assert_valid_return_values test checks for positive
+      quantities and nonnegative amounts.
+    columns:
+      - name: return_id
+        description: "Trimmed return event identifier. Tested for uniqueness and non-null values."
+        data_tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Required integer identifier for the original sales order. Multiple events may share it."
+        data_tests:
+          - not_null
+      - name: return_date
+        description: "Required DATE parsed from the source's YYYY-MM-DD value."
+        data_tests:
+          - not_null
+      - name: return_quantity
+        description: "Required whole number of units returned in this event. Must be positive."
+        data_tests:
+          - not_null
+      - name: return_amount
+        description: "Required DECIMAL(12,2) amount for the event. Must be nonnegative."
+        data_tests:
+          - not_null

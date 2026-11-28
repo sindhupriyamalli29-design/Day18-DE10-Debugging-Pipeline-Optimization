@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fact_returns
+    description: >-
+      One row per return event from stg_retail_returns. An existing relationship
+      test checks order_id against fact_sales.order_id. Custom tests verify that
+      cumulative returned quantity by order does not exceed the quantity sold
+      and that the return date is on or after the original sale date.
+    columns:
+      - name: return_id
+        description: "Unique, required identifier for a return event."
+        data_tests:
+          - not_null
+          - unique
+      - name: order_id
+        description: "Required reference to fact_sales.order_id. An order can have multiple return events."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_sales')
+                field: order_id
+      - name: return_date
+        description: "Date of the return event. The existing date test compares it with fact_sales.date_key."
+      - name: return_quantity
+        description: "Units returned in the event. The cumulative quantity test compares the order total with fact_sales.quantity."
+      - name: return_amount
+        description: "Nonnegative monetary amount for the return event, with two decimal places."

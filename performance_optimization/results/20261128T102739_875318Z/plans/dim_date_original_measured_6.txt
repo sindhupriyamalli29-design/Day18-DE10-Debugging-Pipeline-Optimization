@@ -1,0 +1,40 @@
+╭─ Summary ──────────╮
+│ Total Time: 0.210s │
+╰────────────────────╯
+╭─ Projection ─────────────────────────────────────╮
+│ Projections:                                     │
+│ #0,                                              │
+│ __internal_decompress_integral_bigint(#1, 2024), │
+│ CAST(#2 AS BIGINT), CAST(#3 AS BIGINT),          │
+│ CAST(#4 AS BIGINT), #5                           │
+│ 730 rows                                     0µs │
+╰─────────────────────────┬────────────────────────╯
+╭─ Hash Group By ─────────┴────────────────────────╮
+│ Groups: #0, #1, #2, #3, #4, #5                   │
+│ 730 rows                                  50.0ms │
+╰─────────────────────────┒┎───────────────────────╯
+╭─ Projection ────────────┚┖───────────────────────╮
+│ Projections: date_key, year, month, day,         │
+│              quarter, day_name                   │
+│ 1,000,000 rows                               0µs │
+╰─────────────────────────┒┎───────────────────────╯
+╭─ Projection ────────────┚┖───────────────────────╮
+│ Projections:                                     │
+│ #0,                                              │
+│ __internal_compress_integral_utinyint(#1, 2024), │
+│ CAST(#2 AS TINYINT), CAST(#3 AS TINYINT),        │
+│ CAST(#4 AS TINYINT), #5                          │
+│ 1,000,000 rows                               0µs │
+╰─────────────────────────┒┎───────────────────────╯
+╭─ Projection ────────────┚┖───────────────────────╮
+│ Projections: date_key, year, month, day,         │
+│              quarter, day_name                   │
+│ 1,000,000 rows                           150.0ms │
+╰─────────────────────────┒┎───────────────────────╯
+╭─ Table Scan ────────────┚┖───────────────────────╮
+│ Table: memory.main.bench_sales                   │
+│ Type: Sequential Scan                            │
+│ Projections: order_date                          │
+│ Row Groups Scanned: 9 / 9                        │
+│ 1,000,000 rows                               0µs │
+╰──────────────────────────────────────────────────╯

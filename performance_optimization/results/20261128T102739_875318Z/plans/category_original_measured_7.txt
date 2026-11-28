@@ -1,0 +1,53 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0250s │
+╰─────────────────────╯
+╭─ Projection ─────────────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0), #1     │
+│ 20 rows                              0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Order By ──────────┴────────────────────╮
+│ Order By: total_net_sales DESC           │
+│ 20 rows                              0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_compress_string_uhugeint(#0), │
+│ #1                                       │
+│ 20 rows                              0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Projection ────────┴────────────────────╮
+│ Projections:                             │
+│ __internal_decompress_string(#0), #1     │
+│ 20 rows                              0µs │
+╰─────────────────────┬────────────────────╯
+╭─ Hash Group By ─────┴────────────────────╮
+│ Groups: #0                               │
+│ Aggregates: sum(#1)                      │
+│ 20 rows                           10.0ms │
+╰─────────────────────┒┎───────────────────╯
+╭─ Projection ────────┚┖───────────────────╮
+│ Projections: category, net_sales         │
+│ 1,000,000 rows                       0µs │
+╰─────────────────────┒┎───────────────────╯
+╭─ Projection ────────┚┖───────────────────╮
+│ Projections:                             │
+│ #0,                                      │
+│ __internal_compress_string_uhugeint(#1)  │
+│ 1,000,000 rows                       0µs │
+╰─────────────────────┒┎───────────────────╯
+╭─ Hash Join ─────────┚┖───────────────────╮
+│ Join Type: INNER                         │
+│ Conditions: product_id = product_id      │
+│ 1,000,000 rows                    10.0ms │
+╰─────────────────────┰┰───────────────────╯
+                      ┃┠────────────────────────────────────────╮
+╭─ Table Scan ────────┚┖───────────────────╮  ╭─ Table Scan ────┴─────────────────╮
+│ Table: memory.main.bench_sales           │  │ Table: memory.main.bench_products │
+│ Type: Sequential Scan                    │  │ Type: Sequential Scan             │
+│ Projections: product_id, net_sales       │  │ Projections: product_id, category │
+│ Dynamic Filters:                         │  │ Row Groups Scanned: 1 / 1         │
+│ optional: product_id IN PRF(product_id)  │  │ 10,000 rows                   0µs │
+│ Row Groups Scanned: 9 / 9                │  ╰───────────────────────────────────╯
+│ 1,000,000 rows                       0µs │
+╰──────────────────────────────────────────╯
